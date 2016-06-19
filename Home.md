@@ -76,7 +76,7 @@ Column headers can either be automatically generated from the index of the colum
 #### Automatic detection 
 If the script does not emit a special first row to format columns, then the engine will automatically detect the data type and assign numeric columns names starting from 1.
 
-For example, assume, an application connects to the JavaScript interpreter using the JDBC URL `jdbc:dyna4jdbc:scriptengine:JavaScript` and execute the following script:
+For example, assume, an application connects to the JavaScript interpreter using the JDBC URL `jdbc:dyna4jdbc:scriptengine:JavaScript` and executes the following script:
 
 
 ```JavaScript
@@ -94,6 +94,29 @@ This will yield the following result set (notice the automatically assigned colu
 | Bar | 789 | 
 
 #### User-defined column specification 
+
+If the script wants to specify the columns headers and data types, it should emit a **first row** containing a special _formatting header_, which defines the column name and its data type. 
+
+
+For example, assume, an application connects to the JavaScript interpreter using the JDBC URL `jdbc:dyna4jdbc:scriptengine:JavaScript` and executes the following script:
+
+```JavaScript
+print ("Some Text:VARCHAR(10):\tNumbers:INTEGER(5):"); 
+print ("Foo\t123");
+print ("and\t456");
+print ("Bar\t789"); 
+```
+
+This will yield the following result set (notice that the first row does NOT appear in the result set, but instead, used to configure the column!):
+
+| Some Text   | Numbers   | 
+| ----------- | --------- |
+| Foo         |       123 | 
+| and         |       456 | 
+| Bar         |       789 | 
+
+
+
 `<Column Header> : <SQL type definition> : <additional flags>`
 
 1. Column Header: The human-readable name assigned to the column (see `java.sql.ResultSetMetaData.getColumnLabel(int)`)

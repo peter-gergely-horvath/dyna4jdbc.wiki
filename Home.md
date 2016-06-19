@@ -6,6 +6,8 @@ dyna4jdbc is a JDBC driver implementation written in the Java programming langua
 
 This approach combines the power of dynamic languages with the rich ecosystem of reporting and data visualisation tools, that support the JDBC standard. You can for example write a complex Groovy/Scala/JavaScript/Jython etc. JVM script or call any console application (Shell script, Python, R language, etc.) and visualize or process the results further from your favourite JDBC-compatible tool. 
 
+For a short feature tour, please visit the [official project home page] (http://dyna4jdbc.org/).
+
 ## How does it work?
 
 dyna4jdbc implements (a subset of the) JDBC API, so that reporting tools can interact with it like any other JDBC driver, which actually connect to a database. Internally, Java [`ScriptEngine` API](http://docs.oracle.com/javase/7/docs/technotes/guides/scripting/programmer_guide/) is used to invoke dynamic JVM languages (Scala, JavaScript, Groovy, Jython etc.) or a new process is started to run external console programs. The output is captured and is assumed to be a TAB (\t) delimited tabular result, which is parsed by the driver:

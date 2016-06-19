@@ -39,7 +39,9 @@ dyna4jdbc should work with any JDBC-compatible tool. It is **tested and known to
 
 ## Status and availability
 
-As of now, this library is under development and should be considered as "alpha", with some limitations. It is not yet promoted to Maven Central library repository. Any potential user will have to clone the git repository and build it manually.  
+The first publicly available pre-release version has been published in the the project [release download section](https://github.com/peter-gergely-horvath/dyna4jdbc/releases). 
+
+Please note that currently, this library is under development and should be considered as "beta", with some limitations.
 
 ## Dependencies
 

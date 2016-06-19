@@ -134,13 +134,13 @@ Caution:
 * automatic and user-defined column specification cannot be mixed. 
 
 Examples for handling of "_formatting header_" (= the first line) output:
-1. `FOO::\tBAR::` ==> Columns named as 'FOO' and 'BAR', values from the second output row appear in the result set as first row. 
-2. `FOO\tBAR` ==> Columns are named as 1 and 2, while 'FOO' and 'BAR' appear in result set as the first entry.
-3. `FOO:\tBAR:` ==> Columns are named as 1 and 2, while 'FOO:' and 'BAR:' appear in result set as the first entry.
-4. `FOO::\tBAR:` ==> Error condition detected by the driver, error INCONSISTENT_HEADER_SPECIFICATION is emitted.
-5. `FOO:\tBAR::` ==> Error condition detected by the driver, error INCONSISTENT_HEADER_SPECIFICATION is emitted.
-6. `FOO\tBAR::` ==> Error condition detected by the driver, error INCONSISTENT_HEADER_SPECIFICATION is emitted.
-7. `FOO::\tBAR:` ==> Error condition detected by the driver, error INCONSISTENT_HEADER_SPECIFICATION is emitted.
+ 1. `FOO::\tBAR::` ==> Columns named as 'FOO' and 'BAR', values from the second output row appear in the result set as first row.
+ 2. `FOO\tBAR` ==> Columns are named as 1 and 2, while 'FOO' and 'BAR' appear in result set as the first entry.
+ 3. `FOO:\tBAR:` ==> Columns are named as 1 and 2, while 'FOO:' and 'BAR:' appear in result set as the first entry.
+ 4. `FOO::\tBAR:` ==> Error condition detected by the driver, error INCONSISTENT_HEADER_SPECIFICATION is emitted.
+ 5. `FOO:\tBAR::` ==> Error condition detected by the driver, error INCONSISTENT_HEADER_SPECIFICATION is emitted.
+ 6. `FOO\tBAR::` ==> Error condition detected by the driver, error INCONSISTENT_HEADER_SPECIFICATION is emitted.
+ 7. `FOO::\tBAR:` ==> Error condition detected by the driver, error INCONSISTENT_HEADER_SPECIFICATION is emitted.
 
 Check the samples on details regarding how to generate output properly.
 
@@ -162,9 +162,11 @@ In addition to the driver JAR itself, the full Groovy language pack has to be av
 
 The following sample demonstrates fetching JSON data from Google Finance Internet service and transforming it into a tabular format. (NOTE: This is just a *technical sample* to demonstrate the capabilities of the tool: please consult Google Use of Service Conditions before you actually use any data from their API!) 
 
-JDBC Connect URL: `jdbc:dyna4jdbc:scriptengine:groovy`
+Use the following URL to establish the connection: `jdbc:dyna4jdbc:scriptengine:groovy:classpath=<groovy JAR path>`
 
-Executed Groovy script:
+**Important**: in the URL above, replace `<groovy JAR path>` with the actual path to your `groovy-all-X.X.X.jar` file. Otherwise the driver cannot locate Groovy runtime and will not be able to establish a Groovy script session.
+
+Internally, this sample executes the following Groovy script: you can see how straightforward it is: it simply fetches data and outputs the desired results to the standard output via `println` method:  
 
 ```groovy
 import groovy.json.JsonSlurper

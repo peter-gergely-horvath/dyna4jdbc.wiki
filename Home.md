@@ -158,7 +158,7 @@ If the host application does not embed the classes necessary to run the Script E
 
 ### Groovy 
 
-** NOTE**: In addition to the driver JAR itself, the full Groovy language pack has to be available on the classpath.
+**NOTE**: In addition to the driver JAR itself, the full Groovy language package has to be available on the classpath.
 
 The following sample demonstrates fetching JSON data from Google Finance Internet service and transforming it into a tabular format. (NOTE: This is just a *technical sample* to demonstrate the capabilities of the tool: please consult Google Use of Service Conditions before you actually use any data from their API!) 
 

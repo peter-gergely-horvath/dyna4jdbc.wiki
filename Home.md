@@ -95,8 +95,17 @@ This will yield the following result set (notice the automatically assigned colu
 
 #### User-defined column specification 
 
-If the script wants to specify the columns headers and data types, it should emit a **first row** containing a special _formatting header_, which defines the column name and its data type. 
+If the script wants to specify the columns headers and data types, it should emit a **special first row** containing a "_formatting header_", which defines the column name and its data type. 
 
+When columns are defined by the user script, then the first output row must emit a TAB (`\t`) separated list of column specification, where each one matches the following pattern. (Legend: `[ ]`: mandatory ; `< >`: optional) 
+
+`[Column Header] : <SQL type definition> : <additional flags>`
+
+1. Column Header: The human-readable name assigned to the column (see `java.sql.ResultSetMetaData.getColumnLabel(int)`)
+2. SQL type definition(optional): the SQL type definition of the column, auto-detected if not present
+3. Additional flags(optional): additional formatting flags for the column
+
+**Important: The _formatting header_ MUST ALWAYS CONTAIN TWO COLONS, even if a field is not used!**
 
 For example, assume, an application connects to the JavaScript interpreter using the JDBC URL `jdbc:dyna4jdbc:scriptengine:JavaScript` and executes the following script:
 
@@ -117,27 +126,31 @@ This will yield the following result set (notice that the first row does NOT app
 
 
 
-`<Column Header> : <SQL type definition> : <additional flags>`
+Please note that specifying the column metadata is _optional_: the engine can still auto-detect the correct type even if only the column name is specified. (Actually, the script supplied column configuration _overrides_ the column specification established by the engine; the analysis is still performed always).
 
-1. Column Header: The human-readable name assigned to the column (see `java.sql.ResultSetMetaData.getColumnLabel(int)`)
-2. SQL type definition(optional): the SQL type definition of the column, auto-detected if not present
-3. Additional flags(optional): additional formatting flags for the column
 
-**Important: The _formatting header_ MUST ALWAYS CONTAIN TWO COLONS, even if a field is not used!**
+Caution: 
+* a first line, which does not match the expected layout of a "_formatting header_", will be interpreted as part of the result set and the column headers will be generated automatically. 
+* automatic and user-defined column specification cannot be mixed. 
 
-A first line, which does not match this criteria will be interpreted as part of the result set and the column headers will be generated automatically:
-
-Examples for the first line output:
-
+Examples for handling of "_formatting header_" (= the first line) output:
 1. `FOO::\tBAR::` ==> Columns named as 'FOO' and 'BAR', values from the second output row appear in the result set as first row. 
-2. `FOO:\tBAR:` ==> Columns are named as 1 and 2, while 'FOO:' and 'BAR:' appear in result set as the first entry.
-3. `FOO\tBAR` ==> Columns are named as 1 and 2, while 'FOO' and 'BAR' appear in result set as the first entry.
+2. `FOO\tBAR` ==> Columns are named as 1 and 2, while 'FOO' and 'BAR' appear in result set as the first entry.
+3. `FOO:\tBAR:` ==> Columns are named as 1 and 2, while 'FOO:' and 'BAR:' appear in result set as the first entry.
 4. `FOO::\tBAR:` ==> Error condition detected by the driver, error INCONSISTENT_HEADER_SPECIFICATION is emitted.
 5. `FOO:\tBAR::` ==> Error condition detected by the driver, error INCONSISTENT_HEADER_SPECIFICATION is emitted.
 6. `FOO\tBAR::` ==> Error condition detected by the driver, error INCONSISTENT_HEADER_SPECIFICATION is emitted.
 7. `FOO::\tBAR:` ==> Error condition detected by the driver, error INCONSISTENT_HEADER_SPECIFICATION is emitted.
 
 Check the samples on details regarding how to generate output properly.
+
+### Adding dynamic language JARs to the class path
+
+If the host application does not embed the classes necessary to run the Script Engine, the location of the external JAR file must be supplied in the connection URL or as driver properties.
+
+*Example*: specifying Groovy script engine to be used and adding the JAR file `c:\DEV\groovy-all-2.4.6.jar` to the classpath can be achieved by using the following JDBC connection URL:
+
+`jdbc:dyna4jdbc:scriptengine:groovy:classpath=c:/DEV/groovy-all-2.4.6.jar` 
 
 ## Samples
 

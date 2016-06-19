@@ -45,13 +45,13 @@ Please note that currently, this library is under development and should be cons
 
 ## Dependencies
 
-The driver is built into a self-contained JAR file. Any additional dependencies required to run a specific JVM language must be installed separately by the user. 
+The driver is built into a self-contained JAR file. Any additional dependencies required to run a specific JVM language (e.g. Groovy/Scala etc language library JAR files) have to be installed separately by the user. 
 
 ## System Requirements
 
 ### Java version
 
-This driver was developed agains Oracle Java Development Kit, version 8 using Java 8 language features. Java 8 is required for both building and running.
+This driver was developed against Oracle Java Development Kit, version 8 using Java 8 language features. Java 8 is required for both building and running.
 
 ### Requirements for building 
 
@@ -59,7 +59,7 @@ Git (to clone the repository), Maven 3 and Oracle Java 8 JDK are required to bui
 
 ### Requirements for running
 
-This driver requires Java Runtime Environment, version 8 or later. It should be compatible on any operating system, where Java 8 is officially available. 
+This driver requires Java Runtime Environment, version 8 or later. It should be compatible with any operating system, where Java 8 is officially available. 
 
 ## User Manual
 
@@ -73,6 +73,27 @@ Simply *echo (print)* your results to the standard output using the host languag
 
 Column headers can either be automatically generated from the index of the column or defined by the first output line of the scipt. In the latter case, the script must emit a special _formatting header_, wich contains three fields separated by a colon (':') character.
 
+#### Automatic detection 
+If the script does not emit a special first row to format columns, then the engine will automatically detect the data type and assign numeric columns names starting from 1.
+
+For example, assume, an application connects to the JavaScript interpreter using the JDBC URL `jdbc:dyna4jdbc:scriptengine:JavaScript` and execute the following script:
+
+
+```JavaScript
+print ("Foo\t123");
+print ("and\t456");
+print ("Bar\t789");   
+```
+
+This will yield the following result set (notice the automatically assigned column headers `1` and `2`):
+
+| 1   | 2   | 
+| --- | --- |
+| Foo | 123 | 
+| and | 456 | 
+| Bar | 789 | 
+
+#### User-defined column specification 
 `<Column Header> : <SQL type definition> : <additional flags>`
 
 1. Column Header: The human-readable name assigned to the column (see `java.sql.ResultSetMetaData.getColumnLabel(int)`)

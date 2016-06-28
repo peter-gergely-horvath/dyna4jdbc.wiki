@@ -167,7 +167,7 @@ Use the following URL to establish the connection: `jdbc:dyna4jdbc:scriptengine:
 
 **Important**: in the URL above, replace `<groovy JAR path>` with the actual path to your `groovy-all-X.X.X.jar` file. Otherwise the driver cannot locate Groovy runtime and will not be able to establish a Groovy script session.
 
-Internally, this sample executes the following Groovy script: you can see how straightforward it is: it simply fetches data and outputs the desired results to the standard output via `println` method:  
+For this sample, we execute the Groovy script below. You can see how straightforward it is: it simply fetches data and outputs the desired results to the standard output via `println` method:  
 
 ```groovy
 import groovy.json.JsonSlurper

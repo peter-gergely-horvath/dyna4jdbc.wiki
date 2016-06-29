@@ -49,19 +49,9 @@ Please note that currently, this library is under development and should be cons
 
 The driver is built into a self-contained JAR file. Any additional dependencies required to run a specific JVM language (e.g. Groovy/Scala etc language library JAR files) have to be installed separately by the user. 
 
-## System Requirements
+## System Requirement
 
-### Java version
-
-This driver was developed against Oracle Java Development Kit, version 8 using Java 8 language features. Java 8 is required for both building and running.
-
-### Requirements for building 
-
-Git (to clone the repository), Maven 3 and Oracle Java 8 JDK are required to build this driver.
-
-### Requirements for running
-
-This driver requires Java Runtime Environment, version 8 or later. It should be compatible with any operating system, where Java 8 is officially available. 
+This driver was developed against Oracle Java Development Kit, version 8 using Java 8 language features. Java 8 is required for both building and running. It should be compatible with any operating system, where Java 8 is officially available. 
 
 ## User Manual
 

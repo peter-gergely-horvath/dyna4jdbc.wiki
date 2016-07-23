@@ -90,7 +90,7 @@ This will yield the following result set (notice the automatically assigned colu
 
 If the script wants to specify the columns headers and data types, it should emit a **special first row** containing a "_formatting header_", which defines the column name and its data type. 
 
-When columns are defined by the user script, then the first output row must emit a TAB (`\t`) separated list of column specification, where each one matches the following pattern. 
+When columns are defined by the user script, then the first output row must emit a TAB (`\t`) separated list of column specification, where each one matches the following pattern.
 (Legend: `[ ]`: mandatory ; `< >`: optional) 
 
 `[Column Header] : <SQL type definition> : <additional flags>`

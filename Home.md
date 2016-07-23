@@ -36,6 +36,7 @@ As of now, the console application support is experimental / implemented partial
 dyna4jdbc should work with any JDBC-compatible tool. It is **tested and known to properly function** with the following  software products:
 
 * [Eclipse Business Intelligence and Reporting Tools (BIRT)](http://www.eclipse.org/birt/)
+* [Pentaho Reporting](http://community.pentaho.com/projects/reporting/)
 * [DbVisualizer](https://www.dbvis.com/)
 * [Squirrel SQL](http://squirrel-sql.sourceforge.net/)
 

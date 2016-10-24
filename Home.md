@@ -10,7 +10,7 @@ For a short feature tour, please visit the [official project home page] (http://
 
 ## How does it work?
 
-dyna4jdbc implements (a subset of the) JDBC API, so that reporting tools can interact with it like any other JDBC driver, which actually connect to a database. Internally, Java [`ScriptEngine` API](http://docs.oracle.com/javase/7/docs/technotes/guides/scripting/programmer_guide/) is used to invoke dynamic JVM languages (Scala, JavaScript, Groovy, Jython etc.) or a new process is started to run external console programs. The output is captured and is assumed to be a TAB (\t) delimited tabular result, which is parsed by the driver:
+dyna4jdbc implements (a subset of the) JDBC API, so that reporting tools can interact with it like any other JDBC driver, which actually connect to a database. Internally, Java [`ScriptEngine` API](http://docs.oracle.com/javase/7/docs/technotes/guides/scripting/programmer_guide/) is used to invoke dynamic JVM languages (Scala, JavaScript, Groovy, Jython etc.) or a new process is started to run external console programs. The output is captured and is assumed to be a TAB (`\t`) delimited tabular result, which is parsed by the driver:
 * tabulators ( `\t` ) separate cells (columns)
 * newline ( `\n` ) starts a new row in the result set
 
@@ -42,9 +42,7 @@ dyna4jdbc should work with any JDBC-compatible tool. It is **tested and known to
 
 ## Status and availability
 
-The first publicly available pre-release version has been published in the the project [release download section](https://github.com/peter-gergely-horvath/dyna4jdbc/releases). 
-
-Please note that currently, this library is under development and should be considered as "beta", with some limitations.
+The first publicly available release version has been published in the the project [release download section](https://github.com/peter-gergely-horvath/dyna4jdbc/releases). 
 
 ## Dependencies
 

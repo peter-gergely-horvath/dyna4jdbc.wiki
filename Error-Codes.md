@@ -2,6 +2,8 @@
 
 This page describes the error codes emitted by dyna4JDBC driver. 
 
+NOTE: The documentation is still in progress
+
 # Terminology
 
 This document uses the following terms while explaining possible error codes emitted:

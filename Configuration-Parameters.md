@@ -20,7 +20,7 @@ The character used as separator character. Default is TAB (`\t`).
 	
 ##`skipFirstLine`
 If set to true, the first output line is omitted from the result. Default is `false`.
-### Default value`
+### Default value
 false
 ##`preferMultipleResultSets`
 If set to true, output with different column count will be considered as a new result set. Default is false.

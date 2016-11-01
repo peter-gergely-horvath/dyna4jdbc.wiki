@@ -31,7 +31,7 @@ The charset used during character conversion. Default is UTF-8.
 ### Default value
 UTF-8
 ##`classpath`
-The classpath to use when loading the ScriptEngine. Default is empty (expect the application to provide the library).
+The classpath to use when loading the ScriptEngine. Multiple entries might be supplied, the separator is semicolon (";").
 ### Default value
 (none/empty)
 

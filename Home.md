@@ -29,7 +29,7 @@ dyna4jdbc is confirmed (via [integration tests](https://github.com/peter-gergely
 
 Any other language, which properly implements [`ScriptEngine` API](https://jcp.org/aboutJava/communityprocess/final/jsr223/index.html) (JSR-223: Scripting for the JavaTM Platform) [should work out of the box](ScriptEngine-Script-Executor).
 
-As of now, the console application support is experimental / implemented partially.
+As of now, the [console application support](Process-Runner-Script-Executor-(experimental)) is experimental / implemented partially.
 
 ## Tool support
 

@@ -144,4 +144,6 @@ If the host application does not embed the classes necessary to run the Script E
 
 `jdbc:dyna4jdbc:scriptengine:groovy:classpath=c:/DEV/groovy-all-2.4.6.jar` 
 
+# Samples
 
+Calling Groovy 

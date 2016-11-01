@@ -34,11 +34,15 @@ UTF-8
 The classpath to use when loading the ScriptEngine. Default is empty (expect the application to provide the library).
 ### Default value
 (none/empty)
+
 ##`endOfDataRegex`
+**Used by experimental Process Runner Script Executor ONLY.**
 The regular expression to detect end of data for interactive console applications.
 ### Default value
 (none/empty)
+
 ##`externalCallQuietPeriodMeansFinishedThreshold_ms`
+**Used by experimental Process Runner Script Executor ONLY.**
 If an external program does not print anything more, it is considered as finish after this timespan (ms). Default is 3000
 ### Default value
 3000

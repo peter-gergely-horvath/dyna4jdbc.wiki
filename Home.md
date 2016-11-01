@@ -54,7 +54,7 @@ This driver was developed against Oracle Java Development Kit, version 8 using J
 
 ## User Manual
 
-Documentation is in progress: this section contains only the essential basics required to get started. 
+Documentation is in progress: the manual is not yet finalized. 
 
 ### Adding data to the result set
 

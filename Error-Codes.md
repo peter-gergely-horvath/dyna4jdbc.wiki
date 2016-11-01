@@ -18,14 +18,14 @@ This document uses the following terms while explaining possible error codes emi
 ## EXECUTION_ABORTED_AT_CLIENT_REQUEST (SQLSTATE 01001) 
 
 
-Description:
+### Description:
 This is a warning message indicating that the execution of the statement was aborted by the client. 
 
 
-Root Cause:
+### Root Cause:
 The client application called java.sql.Statement#cancel() while the statement was still being executed.
 
-Corrective User Action: 
+### Corrective User Action: 
 No corrective action needed. If required, re-run the statement without calling
 java.sql.Statement#cancel()
 

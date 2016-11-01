@@ -33,17 +33,17 @@ java.sql.Statement#cancel()
 ## SCRIPT_EXECUTION_EXCEPTION (SQLSTATE 07001) 
 
 
-Description:
+### Description:
 The execution of the user script raised an exception during processing.
 
 
-Root Cause:
+### Root Cause:
 The JDBC driver received an Exception from the underlying Script Executor 
 
 
 
 
-Corrective User Action: 
+### Corrective User Action: 
 Examine the stack trace of the exception to understand the cause. Ensure that 
 there are no syntax errors in the user script
 the client application does not truncate or split the user script at semicolons (as normal with some interactive SQL tools, which assume semicolon to be statement separator)
@@ -53,17 +53,17 @@ the underlying Script Executor is operational (all required runtime dependencies
 
 
 ## LOADING_SCRIPTENGINE_FAILED (SQLSTATE 07002) 
-Description:
+### Description:
 The Script Engine specified in the URL cannot be loaded: the Script Engine is either not found or could not initialize properly. 
 
 
-Root Cause:
+### Root Cause:
 The system call javax.script.ScriptEngineManager#getEngineByName(String) returned null, indicating that the specified Script Engine could not be loaded. 
 
 
 
 
-Corrective User Action: 
+### Corrective User Action: 
 Check if the Script Engine name is correct.
 Examine application logs, standard output and standard error messages for any detailed description of the error
 Ensure that 
@@ -84,15 +84,15 @@ if native libraries are used by the ScriptEngine, bitness (32bit/64bit), platfor
 
 
 ## INITSCRIPT_READ_IO_ERROR (SQLSTATE 08100) 
-Description: The init script file defined in the connection configuration could not be read 
-Root Cause: The driver attempted to read the file containing the init script to execute the initialization for the connection, however attempting to read the path specified in the configuration failed due to an I/O error.
-Corrective User Action: Ensure the init script file exists and is readable for the host JVM process or try to remove the init script reference from the connection configuration.
+### Description: The init script file defined in the connection configuration could not be read 
+### Root Cause: The driver attempted to read the file containing the init script to execute the initialization for the connection, however attempting to read the path specified in the configuration failed due to an I/O error.
+### Corrective User Action: Ensure the init script file exists and is readable for the host JVM process or try to remove the init script reference from the connection configuration.
 
 
 ## INITSCRIPT_EXECUTION_EXCEPTION (SQLSTATE 08101) 
-Description: The execution of the init script file defined in the connection configuration failed.
-Root Cause: The driver started the execution of the init script, which in turn failed with an exception.
-Corrective User Action: ensure the init script is syntactically correct and can be executed.
+### Description: The execution of the init script file defined in the connection configuration failed.
+### Root Cause: The driver started the execution of the init script, which in turn failed with an exception.
+### Corrective User Action: ensure the init script is syntactically correct and can be executed.
 
 
 
@@ -102,15 +102,15 @@ Corrective User Action: ensure the init script is syntactically correct and can 
 ## JDBC_FEATURE_NOT_SUPPORTED (SQLSTATE 0A001) 
 
 
-Description:
+### Description:
 The requested JDBC operation is not supported by the driver. 
 
 
-Root Cause:
+### Root Cause:
 The JDBC driver does not implement the feature / operation the client attempted to call or use (e.g JDBC method call, certain settings etc). 
 
 
-Corrective User Action: 
+### Corrective User Action: 
 Abstain from calling or using the operation or feature mentioned in the error message
 Configure the client application so that it does not invoke or attempt to use the feature (e.g. transactional connections) described in the error message. 
 If there is no viable work-around available, please file a feature request via the dyna4JDBC issue tracker.
@@ -119,9 +119,9 @@ If there is no viable work-around available, please file a feature request via t
 
 
 ## DATA_CONVERSION_FAILED (SQLSTATE 22001) 
-Description: The attempt to retrieve the value as the specified type failed due to a conversion error. 
-Root Cause: The value could not be converted to the requested type. 
-Corrective User Action: Ensure that
+### Description: The attempt to retrieve the value as the specified type failed due to a conversion error. 
+### Root Cause: The value could not be converted to the requested type. 
+### Corrective User Action: Ensure that
 the client application calls the appropriate method for retrieving the data. 
 (if applicable) the correct type is defined in the formatting header by the user script
 
@@ -131,27 +131,27 @@ the client application calls the appropriate method for retrieving the data.
 
 
 ## NON_STANDARD_COMPLIANT_SCRIPTENGINE (SQLSTATE 39001) 
-Description: The specified javax.script.ScriptEngine implementation is not standard compliant, hence the interaction attempt made by dyna4JDBC JDBC driver failed. 
-Root Cause: The specified javax.script.ScriptEngine implementation does not implement certain standard features required to interact with dyna4JDBC JDBC driver.
-Corrective User Action: Use an alternative javax.script.ScriptEngine implementation, which is standard compliant.
+### Description: The specified javax.script.ScriptEngine implementation is not standard compliant, hence the interaction attempt made by dyna4JDBC JDBC driver failed. 
+### Root Cause: The specified javax.script.ScriptEngine implementation does not implement certain standard features required to interact with dyna4JDBC JDBC driver.
+### Corrective User Action: Use an alternative javax.script.ScriptEngine implementation, which is standard compliant.
 
 
 ## USING_STDOUT_FROM_UPDATE (SQLSTATE 42001) 
 
 
-Description: The user script has written to its standard output from within an update statement.
-Root Cause: Since update statements can not return any kind of result set, update operations are not allowed to emit anything to the standard output so as to prevent potential data loss. A user script attempting to write to the standard output stream immediately raises this error
+### Description: The user script has written to its standard output from within an update statement.
+### Root Cause: Since update statements can not return any kind of result set, update operations are not allowed to emit anything to the standard output so as to prevent potential data loss. A user script attempting to write to the standard output stream immediately raises this error
 
 
-Corrective User Action: Ensure that the user script does not emit anything to the standard output from an update call, or use methods java.sql.Statement#executeQuery(String
+### Corrective User Action: Ensure that the user script does not emit anything to the standard output from an update call, or use methods java.sql.Statement#executeQuery(String
 java.sql.Statement#execute(String sql)) to retrieve script output as a Result Set.
  
 ## INVALID_CONFIGURATION (SQLSTATE 56001) 
 
 
-Description: The operation could not be performed due to an incorrect configuration supplied by the client. 
-Root Cause: The client supplied incorrect or invalid configuration in either the connection URL or the connection properties, which cannot be properly interpreted.
-Corrective User Action: Examine the detailed error message and correct the configuration passed to the driver.
+### Description: The operation could not be performed due to an incorrect configuration supplied by the client. 
+### Root Cause: The client supplied incorrect or invalid configuration in either the connection URL or the connection properties, which cannot be properly interpreted.
+### Corrective User Action: Examine the detailed error message and correct the configuration passed to the driver.
 
 
 
@@ -168,10 +168,10 @@ Corrective User Action: Examine the detailed error message and correct the confi
 ## DRIVER_BUG_UNEXPECTED_STATE (SQLSTATE 57999) 
 
 
-Description: The dyna4JDBC JDBC driver encountered an unexpected internal error condition, which is likely to be caused by a bug. 
+### Description: The dyna4JDBC JDBC driver encountered an unexpected internal error condition, which is likely to be caused by a bug. 
 
 
-Root Cause: An unexpected error condition within dyna4JDBC JDBC driver. 
+### Root Cause: An unexpected error condition within dyna4JDBC JDBC driver. 
 
 
-Corrective User Action: Upgrade to the latest version of the driver. If the latest version version is used, submit a bug report ticket to dyna4JDBC issue tracker. 
+### Corrective User Action: Upgrade to the latest version of the driver. If the latest version version is used, submit a bug report ticket to dyna4JDBC issue tracker. 

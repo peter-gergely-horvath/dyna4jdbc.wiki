@@ -54,7 +54,11 @@ This driver was developed against Oracle Java Development Kit, version 8 using J
 
 ## User Manual
 
-Documentation is in progress: the manual is not yet finalized. 
+NOTE: Documentation is in progress: the manual is not yet finalized. 
+
+### Configuration Parameters
+
+See separate Wiki page: [Configuration Parameters](Configuration-Parameters)
 
 ### Adding data to the result set
 

@@ -74,22 +74,22 @@ if native libraries are used by the ScriptEngine, bitness (32bit/64bit), platfor
 
 
 
-INCONSISTENT_HEADER_SPECIFICATION (SQLSTATE 07003) 
-DUPLICATED_HEADER_NAME (SQLSTATE 07004) 
-FORMAT_STRING_UNEXPECTED_FOR_COLUMN_TYPE (SQLSTATE 07005) 
-FORMAT_STRING_INVALID (SQLSTATE 07006) 
-INVALID_FORMATTING_HEADER (SQLSTATE 07007) 
-RESULT_SET_MULTIPLE_EXPECTED_ONE (SQLSTATE 07008) 
-CONNECT_FAILED_EXCEPTION (SQLSTATE 08001) 
+## INCONSISTENT_HEADER_SPECIFICATION (SQLSTATE 07003) 
+## DUPLICATED_HEADER_NAME (SQLSTATE 07004) 
+## FORMAT_STRING_UNEXPECTED_FOR_COLUMN_TYPE (SQLSTATE 07005) 
+## FORMAT_STRING_INVALID (SQLSTATE 07006) 
+## INVALID_FORMATTING_HEADER (SQLSTATE 07007) 
+## RESULT_SET_MULTIPLE_EXPECTED_ONE (SQLSTATE 07008) 
+## CONNECT_FAILED_EXCEPTION (SQLSTATE 08001) 
 
 
-INITSCRIPT_READ_IO_ERROR (SQLSTATE 08100) 
+## INITSCRIPT_READ_IO_ERROR (SQLSTATE 08100) 
 Description: The init script file defined in the connection configuration could not be read 
 Root Cause: The driver attempted to read the file containing the init script to execute the initialization for the connection, however attempting to read the path specified in the configuration failed due to an I/O error.
 Corrective User Action: Ensure the init script file exists and is readable for the host JVM process or try to remove the init script reference from the connection configuration.
 
 
-INITSCRIPT_EXECUTION_EXCEPTION (SQLSTATE 08101) 
+## INITSCRIPT_EXECUTION_EXCEPTION (SQLSTATE 08101) 
 Description: The execution of the init script file defined in the connection configuration failed.
 Root Cause: The driver started the execution of the init script, which in turn failed with an exception.
 Corrective User Action: ensure the init script is syntactically correct and can be executed.
@@ -99,7 +99,7 @@ Corrective User Action: ensure the init script is syntactically correct and can 
 
 
 
-JDBC_FEATURE_NOT_SUPPORTED (SQLSTATE 0A001) 
+## JDBC_FEATURE_NOT_SUPPORTED (SQLSTATE 0A001) 
 
 
 Description:
@@ -118,7 +118,7 @@ If there is no viable work-around available, please file a feature request via t
 
 
 
-DATA_CONVERSION_FAILED (SQLSTATE 22001) 
+## DATA_CONVERSION_FAILED (SQLSTATE 22001) 
 Description: The attempt to retrieve the value as the specified type failed due to a conversion error. 
 Root Cause: The value could not be converted to the requested type. 
 Corrective User Action: Ensure that
@@ -130,13 +130,13 @@ the client application calls the appropriate method for retrieving the data.
 
 
 
-NON_STANDARD_COMPLIANT_SCRIPTENGINE (SQLSTATE 39001) 
+## NON_STANDARD_COMPLIANT_SCRIPTENGINE (SQLSTATE 39001) 
 Description: The specified javax.script.ScriptEngine implementation is not standard compliant, hence the interaction attempt made by dyna4JDBC JDBC driver failed. 
 Root Cause: The specified javax.script.ScriptEngine implementation does not implement certain standard features required to interact with dyna4JDBC JDBC driver.
 Corrective User Action: Use an alternative javax.script.ScriptEngine implementation, which is standard compliant.
 
 
-USING_STDOUT_FROM_UPDATE (SQLSTATE 42001) 
+## USING_STDOUT_FROM_UPDATE (SQLSTATE 42001) 
 
 
 Description: The user script has written to its standard output from within an update statement.
@@ -146,7 +146,7 @@ Root Cause: Since update statements can not return any kind of result set, updat
 Corrective User Action: Ensure that the user script does not emit anything to the standard output from an update call, or use methods java.sql.Statement#executeQuery(String
 java.sql.Statement#execute(String sql)) to retrieve script output as a Result Set.
  
-INVALID_CONFIGURATION (SQLSTATE 56001) 
+## INVALID_CONFIGURATION (SQLSTATE 56001) 
 
 
 Description: The operation could not be performed due to an incorrect configuration supplied by the client. 
@@ -156,16 +156,16 @@ Corrective User Action: Examine the detailed error message and correct the confi
 
 
 
-JDBC_API_USAGE_CALLER_ERROR (SQLSTATE 56002) 
-CANNOT_UNWARP_OBJECT (SQLSTATE 56003) 
-RESULT_SET_INDEX_ILLEGAL (SQLSTATE 56004) 
-CANCEL_REQUESTED_ALREADY (SQLSTATE 56005) 
-CLOSE_FAILED (SQLSTATE 57001) 
-OBJECT_CLOSED (SQLSTATE 57002) 
-CANCEL_FAILED (SQLSTATE 57003) 
-PARENT_CLOSE_TRIGGERED_FROM_CHILD_THREW_EXCEPTION (SQLSTATE 57004) 
-UNEXPECTED_THROWABLE (SQLSTATE 57900) 
-DRIVER_BUG_UNEXPECTED_STATE (SQLSTATE 57999) 
+## JDBC_API_USAGE_CALLER_ERROR (SQLSTATE 56002) 
+## CANNOT_UNWARP_OBJECT (SQLSTATE 56003) 
+## RESULT_SET_INDEX_ILLEGAL (SQLSTATE 56004) 
+## CANCEL_REQUESTED_ALREADY (SQLSTATE 56005) 
+## CLOSE_FAILED (SQLSTATE 57001) 
+## OBJECT_CLOSED (SQLSTATE 57002) 
+## CANCEL_FAILED (SQLSTATE 57003) 
+## PARENT_CLOSE_TRIGGERED_FROM_CHILD_THREW_EXCEPTION (SQLSTATE 57004) 
+## UNEXPECTED_THROWABLE (SQLSTATE 57900) 
+## DRIVER_BUG_UNEXPECTED_STATE (SQLSTATE 57999) 
 
 
 Description: The dyna4JDBC JDBC driver encountered an unexpected internal error condition, which is likely to be caused by a bug. 

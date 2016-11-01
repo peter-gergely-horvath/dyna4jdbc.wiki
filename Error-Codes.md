@@ -8,16 +8,14 @@ This document uses the following terms while explaining possible error codes emi
 
 * Client: the Java application, which uses dyna4JDBC to execute user scripts
 * User script: a string passed by the client to the driver for execution
-* Script Engine: an implementation of javax.script.ScriptEngine Java API, which allows the execution of User scripts
-* Process Runner: A component of dyna4JDBC driver, which allows 
+* Script Engine: an implementation of `javax.script.ScriptEngine` Java API, which allows the execution of User scripts
+* Process Runner: A component of dyna4JDBC driver, which allows console-oriented applications to be called via the JDBC API and their output to be processed as Java JDBC Result Sets.
+* Script executor: a Script Engine or the dyna4JDBC Process Runner component
+
+# Error codes emitted
 
 
-
-
-
-
-
-EXECUTION_ABORTED_AT_CLIENT_REQUEST (SQLSTATE 01001) 
+## EXECUTION_ABORTED_AT_CLIENT_REQUEST (SQLSTATE 01001) 
 
 
 Description:
@@ -27,19 +25,12 @@ This is a warning message indicating that the execution of the statement was abo
 Root Cause:
 The client application called java.sql.Statement#cancel() while the statement was still being executed.
 
-
-
-
 Corrective User Action: 
 No corrective action needed. If required, re-run the statement without calling
 java.sql.Statement#cancel()
 
 
-
-
-
-
-SCRIPT_EXECUTION_EXCEPTION (SQLSTATE 07001) 
+## SCRIPT_EXECUTION_EXCEPTION (SQLSTATE 07001) 
 
 
 Description:
@@ -61,7 +52,7 @@ the underlying Script Executor is operational (all required runtime dependencies
 
 
 
-LOADING_SCRIPTENGINE_FAILED (SQLSTATE 07002) 
+## LOADING_SCRIPTENGINE_FAILED (SQLSTATE 07002) 
 Description:
 The Script Engine specified in the URL cannot be loaded: the Script Engine is either not found or could not initialize properly. 
 

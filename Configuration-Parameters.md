@@ -21,15 +21,15 @@ The character used as separator character. Default is TAB (`\t`).
 ##`skipFirstLine`
 If set to true, the first output line is omitted from the result. Default is `false`.
 ### Default value`
-`false`
+false
 ##`preferMultipleResultSets`
 If set to true, output with different column count will be considered as a new result set. Default is false.
 ### Default value
-`false`
+false
 ##`charset`
 The charset used during character conversion. Default is UTF-8.
 ### Default value
-`UTF-8`
+UTF-8
 ##`classpath`
 The classpath to use when loading the ScriptEngine. Multiple entries might be supplied, the separator is semicolon ("`;`").
 ### Default value

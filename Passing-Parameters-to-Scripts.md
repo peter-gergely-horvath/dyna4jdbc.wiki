@@ -2,7 +2,7 @@ Parameters can be passed via `java.sql.PreparedStatement#setXXXX(...)` methods: 
 
 The following sample demonstrates passing two String parameters to a JavaScript script, which them simply echos them with after a formatting header. 
 
-```javascript
+```java
 package com.github.dyna4jdbc.samples;
 
 import java.sql.*;

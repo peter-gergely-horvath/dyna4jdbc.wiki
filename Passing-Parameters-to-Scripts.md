@@ -1,9 +1,9 @@
-Parameters can be passed via `java.sql.PreparedStatement#setXXXX(...)` methods: the values set will be visible as variables named according to the index: `parameter1`, `parameter2` and so on.
+arameters can be passed via `java.sql.PreparedStatement#setXXXX(...)` methods: the values set will be visible as variables named according to the index: `parameter1`, `parameter2` and so on.
 
 The following sample demonstrates passing two String parameters to a JavaScript script, which them simply echos them with after a formatting header. 
 
 ```java
-package com.github.dyna4jdbc.samples;
+package sample;
 
 import java.sql.*;
 
@@ -13,15 +13,17 @@ import java.sql.*;
 public class EchoParameterDemo {
 
     private static final String JAVASCRIPT_SCRIPT = ""
-            + "	print('Message::');                                                      			\n"
-            + "	print(parameter1);                                                      			\n"
-            + "	print(parameter2);                                                      			\n";
+            + "	print('Message::');         \n"
+            + "	print(parameter1);          \n"
+            + "	print(parameter2);          \n";
 
 
     public static void main(String[] args) throws SQLException {
-        try (Connection connection = DriverManager.getConnection("jdbc:dyna4jdbc:scriptengine:JavaScript")) {
+        try (Connection connection = DriverManager.getConnection(
+                "jdbc:dyna4jdbc:scriptengine:JavaScript")) {
 
-            try (PreparedStatement preparedStatement = connection.prepareStatement(JAVASCRIPT_SCRIPT)) {
+            try (PreparedStatement preparedStatement =
+                         connection.prepareStatement(JAVASCRIPT_SCRIPT)) {
 
                 preparedStatement.setString(1, "Hello");
                 preparedStatement.setString(2, "World");
@@ -32,7 +34,8 @@ public class EchoParameterDemo {
         }
     }
 
-    private static void printResultSetWithHeaders(ResultSet rs) throws SQLException {
+    private static void printResultSetWithHeaders(ResultSet rs)
+            throws SQLException {
         ResultSetMetaData metaData = rs.getMetaData();
         final int columnCount = metaData.getColumnCount();
 
@@ -62,6 +65,7 @@ public class EchoParameterDemo {
         }
     }
 }
+
 ```
 
 

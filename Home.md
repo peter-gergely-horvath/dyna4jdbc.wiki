@@ -140,6 +140,11 @@ Examples for handling of "_formatting header_" (= the first line) output:
 
 Check the samples on details regarding how to generate output properly.
 
+## Passing Parameters to Scripts
+
+
+[Passing Parameters to Scripts](Passing-Parameters-to-Scripts)
+
 ### Adding dynamic language JARs to the class path
 
 If the host application does not embed the classes necessary to run the Script Engine, the location of the external JAR file must be supplied in the connection URL or as driver properties.

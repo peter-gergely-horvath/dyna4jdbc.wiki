@@ -158,5 +158,5 @@ If the host application does not embed the classes necessary to run the Script E
 
 * [Calling Groovy via JDBC](Calling-Groovy-via-JDBC)
 * [Passing Parameters to Scripts](Passing-Parameters-to-Scripts)
-
+* [Samples in the repository](https://github.com/peter-gergely-horvath/dyna4jdbc/tree/master/src/test/java/com/github/dyna4jdbc/samples)
 

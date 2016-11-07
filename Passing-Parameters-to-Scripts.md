@@ -7,9 +7,6 @@ package sample;
 
 import java.sql.*;
 
-/**
- * @author Peter Horvath
- */
 public class EchoParameterDemo {
 
     private static final String JAVASCRIPT_SCRIPT = ""

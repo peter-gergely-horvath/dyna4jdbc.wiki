@@ -157,4 +157,6 @@ If the host application does not embed the classes necessary to run the Script E
 # Samples
 
 * [Calling Groovy via JDBC](Calling-Groovy-via-JDBC)
+* [Passing Parameters to Scripts](Passing-Parameters-to-Scripts)
+
 

@@ -25,8 +25,10 @@ public class EchoParameterDemo {
             try (PreparedStatement preparedStatement =
                          connection.prepareStatement(JAVASCRIPT_SCRIPT)) {
 
+
                 preparedStatement.setString(1, "Hello");
                 preparedStatement.setString(2, "World");
+
 
                 ResultSet resultSet = preparedStatement.executeQuery();
                 printResultSetWithHeaders(resultSet);

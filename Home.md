@@ -19,8 +19,8 @@ public class HelloWorldSample {
 
             try (Statement statement = connection.createStatement()) {
 
-                statement.executeUpdate("  var message = 'Hello World';  ");
-                ResultSet resultSet = statement.executeQuery("  print(message);  ");
+                statement.executeUpdate("var message = 'Hello World';");
+                ResultSet resultSet = statement.executeQuery("print(message);");
 
                 while (resultSet.next()) {
                     String string = resultSet.getString(1);

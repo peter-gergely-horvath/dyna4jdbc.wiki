@@ -142,8 +142,9 @@ Check the samples on details regarding how to generate output properly.
 
 ## Passing Parameters to Scripts
 
+Parameters can be passed via `java.sql.PreparedStatement#setXXXX(...)` methods: the values set will be visible as variables named according to the index: `parameter1`, `parameter2` and so on.
 
-[Passing Parameters to Scripts](Passing-Parameters-to-Scripts)
+For details and a full sample, please check the page [Passing Parameters to Scripts](Passing-Parameters-to-Scripts)
 
 ### Adding dynamic language JARs to the class path
 

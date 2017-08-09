@@ -96,7 +96,7 @@ The driver started the execution of the init script, which in turn failed with a
 ensure the init script is syntactically correct and can be executed.
 
 
-### REQUIRED_RESOURCE_UNAVAILABLE
+## REQUIRED_RESOURCE_UNAVAILABLE
 ### Description: 
 The operation failed due to a required library or other resource not being available.
 ### Root Cause: 

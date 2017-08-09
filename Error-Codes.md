@@ -96,9 +96,14 @@ The driver started the execution of the init script, which in turn failed with a
 ensure the init script is syntactically correct and can be executed.
 
 
-
-
-
+### REQUIRED_RESOURCE_UNAVAILABLE
+### Description: 
+The operation failed due to a required library or other resource not being available.
+### Root Cause: 
+Most likely, this error is caused by a library not properly being added to the connection definition as classpath. (Some JAR file is missing from the classpath). 
+### Corrective User Action: 
+ensure all external resources required for the connection are properly added to the classpath of the connection. Use `classpath` setting of the connection to add all the required JAR files to the classpath of the connection .
+ See [Configuration Parameters](https://github.com/peter-gergely-horvath/dyna4jdbc/wiki/Configuration-Parameters) for details.
 
 ## JDBC_FEATURE_NOT_SUPPORTED (SQLSTATE 0A001) 
 

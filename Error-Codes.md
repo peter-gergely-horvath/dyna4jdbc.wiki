@@ -146,6 +146,7 @@ The specified javax.script.ScriptEngine implementation does not implement certai
 ### Corrective User Action: 
 Use an alternative javax.script.ScriptEngine implementation, which is standard compliant.
 
+## NODE_JS_INTEGRATION_ERROR(SQLSTATE 39002)
 
 ## USING_STDOUT_FROM_UPDATE (SQLSTATE 42001) 
 

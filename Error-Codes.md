@@ -147,6 +147,19 @@ The specified javax.script.ScriptEngine implementation does not implement certai
 Use an alternative javax.script.ScriptEngine implementation, which is standard compliant.
 
 ## NODE_JS_INTEGRATION_ERROR(SQLSTATE 39002)
+### Description: 
+The Node.js integration subsystem encountered an error. 
+### Root Cause: 
+Either launching the `node` process failed or the execution of auto-generated Node.js JavaScript scripts used to provide interaction between dyna4jdbc and the external Node.js process failed (writes to process standard error are assumed to be an error).
+### Corrective User Action: 
+Examine the detailed error message for a detailed explanation of the error. 
+Ensure Node.js is installed properly and the `node` executable is added to the system path (can be launched without specifying installation directory). 
+Examine warnings emitted to the JDBC statement / connection. 
+Upgrade to the latest version of dyna4jdbc driver
+
+
+
+
 
 ## USING_STDOUT_FROM_UPDATE (SQLSTATE 42001) 
 

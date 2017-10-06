@@ -10,41 +10,41 @@ For example, the following URL connects to the Java 8 built-in Nashorn JavaScrip
 `jdbc:dyna4jdbc:scriptengine:JavaScript:cellSeparator=#;charset=UTF-8`
 
 # Available Configuration Parameters
-##`initScript`
+## `initScript`
 Path of an initialization script, which will be executed when the connection is established. Default is empty 
 ### Default value
 (none/empty)
-##`cellSeparator`
+## `cellSeparator`
 The character used as separator character. Default is TAB (`\t`).
 ### Default value
-	
-##`skipFirstLine`
+`\t`
+## `skipFirstLine`
 If set to true, the first output line is omitted from the result. Default is `false`.
 ### Default value
-false
-##`preferMultipleResultSets`
+`false`
+## `preferMultipleResultSets`
 If set to true, output with different column count will be considered as a new result set. Default is false.
 ### Default value
-false
-##`charset`
+`false`
+## `charset`
 The charset used during character conversion. Default is UTF-8.
 ### Default value
-UTF-8
-##`classpath`
+`UTF-8`
+## `classpath`
 The classpath to use when loading the ScriptEngine. Multiple entries might be supplied, the separator is semicolon ("`;`").
 ### Default value
 (none/empty)
 
-##`endOfDataRegex`
-**Used by experimental Process Runner Script Executor ONLY.**
+## `endOfDataRegex`
+**Used by `process-runner` connection types ONLY.**
 
 The regular expression to detect end of data for interactive console applications.
 ### Default value
 (none/empty)
 
-##`externalCallQuietPeriodMeansFinishedThreshold_ms`
-**Used by experimental Process Runner Script Executor ONLY.**
+## `endOfDataTimeoutMs`
+**Used by `process-runner` connection types ONLY.**
 
 If an external program does not print anything more, it is considered as finish after this timespan (ms). Default is 3000
 ### Default value
-3000
+`3000`

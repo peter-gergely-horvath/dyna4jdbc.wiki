@@ -2,7 +2,7 @@
 
 Configuration parameters can either be supplied through a `java.util.Properties` object passed to the connect method: `java.sql.Driver#connect(String, java.util.Properties)`, or directly in the URL as key-value pairs separated by a semi-colon ("`;`"). 
 
-NOTE: The connection string MUST be terminated by a colon ("`:`"), while configuration entries are separated by a semi-colon ("`;`").
+**NOTE: The connection string MUST be terminated by a colon ("`:`"), while configuration entries are separated by a semi-colon ("`;`").**
 
 For example, the following URL connects to the Java 8 built-in Nashorn JavaScript interpreter and specifies  
 `cellSeparator` to be the character `#` and sets `charset` to `UTF-8`: 

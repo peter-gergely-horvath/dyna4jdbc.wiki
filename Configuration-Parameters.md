@@ -10,22 +10,38 @@ For example, the following URL connects to the Java 8 built-in Nashorn JavaScrip
 `jdbc:dyna4jdbc:scriptengine:JavaScript:cellSeparator=#;charset=UTF-8`
 
 # Available Configuration Parameters
+[initScript](#initScript)
+[cellSeparator](#cellSeparator)
+[skipFirstLine](#skipFirstLine)
+[preferMultipleResultSets](#preferMultipleResultSets)
+[preferMultipleResultSets](#preferMultipleResultSets)
+[charset](#charset)
+
+<a name="initScript"/>
 ## `initScript`
 Path of an initialization script, which will be executed when the connection is established. Default is empty 
 ### Default value
 (none/empty)
+
+<a name="cellSeparator"/>
 ## `cellSeparator`
 The character used as separator character. Default is TAB (`\t`).
 ### Default value
 `\t`
+
+<a name="skipFirstLine"/>
 ## `skipFirstLine`
 If set to true, the first output line is omitted from the result. Default is `false`.
 ### Default value
 `false`
+
+<a name="preferMultipleResultSets"/>
 ## `preferMultipleResultSets`
 If set to true, output with different column count will be considered as a new result set. Default is false.
 ### Default value
 `false`
+
+<a name="charset"/>
 ## `charset`
 The charset used during character conversion. Default is UTF-8.
 ### Default value

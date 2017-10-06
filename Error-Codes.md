@@ -206,7 +206,7 @@ The Java Virtual Machine reported that it cannot allocate enough memory by throw
 ### Corrective User Action: 
 1. ) If there is any, try increasing the memory limit of the Java process.   
 
-2.) If a `scriptengine` connection type is used and this error is thrown on executing a User script, try rewriting the User script so that less memory is used.
+2. ) If a `scriptengine` connection type is used and this error is thrown on executing a User script, try rewriting the User script so that less memory is used.
 
 ## UNEXPECTED_THROWABLE (SQLSTATE 57900) 
 ### Description: 
@@ -219,7 +219,7 @@ An ScriptEngine throwing an unexpected exception or an unexpected error conditio
 
 ### Corrective User Action: 
 1. ) If a ScriptEngine is used for the connection, upgrade the ScriptEngine to the latest possible version.
-2.) Upgrade to the latest version of dyna4JDBC JDBC driver. If the latest version version is used, submit a bug report ticket to dyna4JDBC issue tracker. 
+2. ) Upgrade to the latest version of dyna4JDBC JDBC driver. If the latest version version is used, submit a bug report ticket to dyna4JDBC issue tracker. 
 3. ) Retry the failed operation. 
 
 

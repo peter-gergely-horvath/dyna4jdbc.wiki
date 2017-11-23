@@ -194,6 +194,17 @@ Examine the detailed error message and correct the configuration passed to the d
 ## CLOSE_FAILED (SQLSTATE 57001) 
 ## OBJECT_CLOSED (SQLSTATE 57002) 
 ## CANCEL_FAILED (SQLSTATE 57003) 
+
+### Description: 
+The client application invoked `java.sql.Statement#cancel`, which failed.
+
+### Root Cause: 
+There statement is either finished at the time `cancel()` is called on it,
+or `cancel()` has been invoked on the statement previously.
+
+### Corrective User Action: 
+Examine the error message for details. Ensure `java.sql.Statement#cancel` is not called multiple times. Ignore if the statement had been intended to be cancelled, but it finished in the meanwhile.  
+
 ## PARENT_CLOSE_TRIGGERED_FROM_CHILD_THREW_EXCEPTION (SQLSTATE 57004) 
 
 ## OUT_OF_MEMORY (SQLSTATE 57005) 

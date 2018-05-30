@@ -71,7 +71,7 @@ dyna4jdbc should work with any JDBC-compatible tool. It is **tested and known to
 
 ## Status and availability
 
-The first publicly available release version has been published in the the project [release download section](https://github.com/peter-gergely-horvath/dyna4jdbc/releases). 
+Publicly available release version are published to [Maven Central repositor}(https://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.github.peter-gergely-horvath%22a%3A%22dyna4jdbc%22). 
 
 ## Dependencies
 
